@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zoho-linear-sync",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "vars": {
+    "ZOHO_ACCOUNTS_URL": "https://accounts.zoho.in",
+    "ZOHO_API_URL": "https://desk.zoho.in/api/v1",
+    "DRY_RUN": "true",
+    "SYNC_AGENT_REPLIES": "false",
+    "MAX_TICKETS_PER_RUN": "5"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SYNC_INBOX",
+        "class_name": "SyncInbox"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SyncInbox"]
+    }
+  ]
+}

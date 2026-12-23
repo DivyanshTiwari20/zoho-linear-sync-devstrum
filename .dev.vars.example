@@ -1,0 +1,23 @@
+# Zoho credentials
+ZOHO_CLIENT_ID=fake-client-id
+ZOHO_CLIENT_SECRET=fake-client-secret
+ZOHO_REFRESH_TOKEN=fake-refresh-token
+
+# Zoho organisation and endpoints (India data centre)
+ZOHO_ORG_ID=fake-org-id
+ZOHO_ACCOUNTS_URL=https://accounts.zoho.in
+ZOHO_API_URL=https://desk.zoho.in/api/v1
+
+# Linear
+LINEAR_API_KEY=fake-linear-api-key
+LINEAR_TRIAGE_TEAM_ID=00000000-0000-4000-8000-000000000000
+CLIENT_MAP={"Example Client":{"teamId":"00000000-0000-4000-8000-000000000001","projectId":"00000000-0000-4000-8000-000000000002"}}
+
+# Sync behaviour
+SYNC_START_AT=2026-01-01T00:00:00.000Z
+DRY_RUN=true
+SYNC_AGENT_REPLIES=false
+MAX_TICKETS_PER_RUN=5
+
+# Optional Slack incoming webhook
+ALERT_WEBHOOK_URL=

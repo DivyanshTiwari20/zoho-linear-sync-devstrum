@@ -1,4 +1,4 @@
-# SPEC: desk-linear-sync
+# SPEC: zoho-linear-sync
 
 ## 0. Your role and hard rules
 You are a senior TypeScript engineer. Build a small, reliable, readable service. The developer is new to Cloudflare, so explain your work in simple English.
@@ -27,8 +27,8 @@ One-way sync: Zoho Desk (India data centre) -> Linear.
 Out of scope: Linear -> Zoho, sending email, status sync, AI, attachments upload, old ticket import.
 
 ## 2. Stack
-Cloudflare Worker, Cron Trigger (every minute), one SQLite-backed Durable Object, TypeScript, `@linear/sdk`, plain `fetch` for Zoho, Vitest with `@cloudflare/vitest-pool-workers`.
-Worker name: `desk-linear-sync`. Set `workers_dev` to false. The HTTP handler returns 404 for everything.
+Cloudflare Worker, Cron Trigger (every minute), one SQLite-backed Durable Object, TypeScript, `@linear/sdk`, plain `fetch` for Zoho, Vitest with `@cloudflare/vitest-plugin`.
+Worker name: `zoho-linear-sync`. Configure the Worker in `wrangler.jsonc`. Set `workers_dev` to false. The HTTP handler returns 404 for everything.
 
 ## 3. Files
 ```
@@ -44,6 +44,9 @@ src/sync.ts     the sync logic; Desk, Linear and store are passed in
 src/inbox.ts    Durable Object: state, queue, run lock, token cache
 src/alert.ts    failure alert
 test/           tests and fakes
+wrangler.jsonc  Worker, Cron Trigger and Durable Object config
+tsconfig.json   strict TypeScript config
+vitest.config.ts  Vitest config using @cloudflare/vitest-plugin
 .dev.vars.example
 README.md
 ```
