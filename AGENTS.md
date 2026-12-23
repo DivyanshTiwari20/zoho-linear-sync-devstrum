@@ -7,7 +7,7 @@
 Read `SPEC.md` and `PROGRESS.md` before doing anything.
 
 ## Hard rules
-- Never run `wrangler deploy`, `wrangler secret`, or `git push`.
+- Never run `wrangler deploy` or `wrangler secret`. `git push` is allowed to the developer's personal repository when explicitly requested.
 - Never open, print, or edit `.dev.vars`.
 - Never call real Zoho, Linear, or Slack APIs. Tests use fakes.
 - Never hardcode keys, IDs, organisation URLs, client names, or person names.

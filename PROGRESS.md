@@ -5,7 +5,7 @@ Phase 6 complete. All phases done; ready for developer review and live verificat
 
 ## Session instructions
 - Developer asked to update the project name to `zoho-linear-sync` and use `wrangler.jsonc` with `@cloudflare/vitest-plugin`.
-- Developer asked to run all phases 1-6 continuously in this session, type check and test after each phase, update this file, and make local commits only. Never push.
+- Developer asked to run all phases 1-6 continuously in this session, type check and test after each phase, update this file, and commit locally. Developer later updated the rule to allow `git push` to their personal repository when explicitly requested.
 - If an API is unverified, keep `DRY_RUN` on and record it here.
 
 ## Done
