@@ -42,8 +42,6 @@ export interface AppConfig {
 }
 
 export interface ZohoAuthor {
-  name?: string;
-  email?: string;
   type?: string;
 }
 
@@ -60,8 +58,14 @@ export interface ZohoThread {
   visibility?: string;
   isDescriptionThread?: boolean;
   attachmentIds?: string[];
+  attachmentCount?: number;
   createdTime?: string;
   author?: ZohoAuthor;
+}
+
+export interface ZohoAccount {
+  id?: string;
+  accountName?: string;
 }
 
 export interface ZohoTicket {
