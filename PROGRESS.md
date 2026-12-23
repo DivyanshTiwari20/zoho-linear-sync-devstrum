@@ -1,7 +1,7 @@
 ﻿# PROGRESS.md
 
 ## Current phase
-Phase 5 complete. Next: Phase 6 (README, final self-review, final verification).
+Phase 6 complete. All phases done; ready for developer review and live verification.
 
 ## Session instructions
 - Developer asked to update the project name to `zoho-linear-sync` and use `wrangler.jsonc` with `@cloudflare/vitest-plugin`.
@@ -14,6 +14,7 @@ Phase 5 complete. Next: Phase 6 (README, final self-review, final verification).
 - Phase 3 (`c6faf94`): implemented `src/desk.ts` and `test/desk.test.ts` (17 new tests).
 - Phase 4: implemented `src/linear.ts` and `test/linear.test.ts` (16 new tests). Typecheck passed; 6 test files, 70 tests passed.
 - Phase 5: implemented `src/alert.ts`, `src/sync.ts`, `src/inbox.ts`, `src/index.ts`, `test/fakes.ts`, `test/alert.test.ts`, `test/sync.test.ts`, `test/inbox.test.ts`, and `test/index.test.ts`. Typecheck passed; 10 test files, 93 tests passed. Required scenarios covered: duplicate ticket/reply prevention, pre-start filtering, unknown-client routing, dry-run zero writes, retry/backoff, thread filtering, lock concurrency/expiry, SQLite state/queue/token persistence, safe config failure, and alert threshold/one-alert behavior. `src/index.ts` now resolves the earlier Vitest warning.
+- Phase 6: added `README.md` with setup, environment, local scheduled run, dry-run/go-live checklist, switch-off steps, reliability notes, unverified API points, and SPEC self-review. Final `npm run check` passed: typecheck clean; 10 test files, 93 tests passed. Dry-run summary logging was also limited to per-ticket required fields only.
 - Verified Zoho docs:
   - OAuth refresh: `POST {accounts}/oauth/v2/token`, form body or query; `grant_type=refresh_token`, `client_id`, `client_secret`, `refresh_token`; response `access_token`, `expires_in`, `token_type`, `api_domain`; request body supported.
   - Ticket search: `GET /tickets/search` with `from` 0-999, `limit` 1-100, `sortBy=modifiedTime`, `modifiedTimeRange=<ISO>,<ISO>`. Search is capped at 1000 records per range, so the client splits the time range in half when a scan fills all 10 pages.
@@ -54,4 +55,4 @@ Phase 5 complete. Next: Phase 6 (README, final self-review, final verification).
 - Live end-to-end verification and any real `DRY_RUN="false"` enablement remain for the developer after reviewing API details.
 
 ## Next step
-Phase 6: add `README.md` with setup, config, local testing, dry-run/live workflow, and limitations; perform final self-review against `SPEC.md`; run `npm run check`; commit locally only; then report built features, test results, unverified parts, and next steps.
+Developer review: follow `README.md`, verify the unverified API points against a safe dry-run/live setup, and deploy only when ready. Keep `DRY_RUN="true"` until live verification is approved.

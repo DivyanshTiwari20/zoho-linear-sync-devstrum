@@ -438,18 +438,20 @@ export class SyncInbox
         }
       }
 
-      console.log(
-        JSON.stringify({
-          event: "sync_run",
-          dryRun: config.dryRun,
-          ok: result.ok,
-          discovered: result.discovered,
-          processed: result.processed,
-          failed: result.failed,
-          remaining: result.remaining,
-          stoppedEarly: result.stoppedEarly,
-        }),
-      );
+      if (!config.dryRun) {
+        console.log(
+          JSON.stringify({
+            event: "sync_run",
+            dryRun: config.dryRun,
+            ok: result.ok,
+            discovered: result.discovered,
+            processed: result.processed,
+            failed: result.failed,
+            remaining: result.remaining,
+            stoppedEarly: result.stoppedEarly,
+          }),
+        );
+      }
       return Response.json(
         { status: result.ok ? "ok" : "failed", ...result },
         { status: result.ok ? 200 : 500 },
