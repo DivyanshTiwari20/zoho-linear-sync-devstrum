@@ -1,4 +1,4 @@
-# zoho-linear-sync
+# zoho-linear-sync-devstrum
 
 A small Cloudflare Worker that copies new Zoho Desk (India) email tickets into Linear and adds later email replies as comments on the same Linear issue. Sync is one-way: **Zoho Desk -> Linear**.
 
